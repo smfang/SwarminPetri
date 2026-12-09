@@ -1,0 +1,16 @@
+# Python environments
+bloom-env/
+venv/
+.venv/
+__pycache__/
+
+# Run outputs (model transcripts and judge scores)
+logs/
+*.eval
+
+# Secrets
+.env
+*.key
+
+# macOS
+.DS_Store
