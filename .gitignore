@@ -14,3 +14,6 @@ logs/
 
 # macOS
 .DS_Store
+
+# Run summaries and log archives
+results/
