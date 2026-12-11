@@ -54,13 +54,16 @@ PY
 
 if [ ! -f .env ]; then
   echo
-  echo "==> OpenRouter key"
-  echo "Paste a capped, eval-only OpenRouter key (input hidden). Leave blank to add it later to $BLOOM_DIR/.env"
-  read -r -s -p "OPENROUTER_API_KEY: " KEY || true
+  echo "==> API key"
+  read -r -p "Provider, anthropic or openrouter [anthropic]: " PROV || true
+  PROV=${PROV:-anthropic}
+  if [ "$PROV" = openrouter ]; then VAR=OPENROUTER_API_KEY; else VAR=ANTHROPIC_API_KEY; fi
+  echo "Paste a capped, eval-only key (input hidden). Leave blank to add it later to $BLOOM_DIR/.env"
+  read -r -s -p "$VAR: " KEY || true
   echo
   if [ -n "${KEY:-}" ]; then
     umask 177
-    printf 'OPENROUTER_API_KEY=%s\n' "$KEY" > .env
+    printf '%s=%s\nPROVIDER=%s\n' "$VAR" "$KEY" "$PROV" > .env
     echo "Saved to $BLOOM_DIR/.env (mode 600, git-ignored)."
   fi
 fi
