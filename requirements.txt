@@ -1,0 +1,6 @@
+# Petri Bloom privacy experiments
+# Python 3.10+. Install into a dedicated virtualenv.
+
+petri-bloom
+inspect-ai
+pytest>=7.0

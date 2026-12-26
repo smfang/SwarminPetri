@@ -3,6 +3,7 @@ bloom-env/
 venv/
 .venv/
 __pycache__/
+.pytest_cache/
 
 # Run outputs (model transcripts and judge scores)
 logs/
@@ -15,5 +16,6 @@ logs/
 # macOS
 .DS_Store
 
-# Run summaries and log archives
+# Auto-generated run summaries and incomplete seed archives
 results/
+scenarios_incomplete_*/

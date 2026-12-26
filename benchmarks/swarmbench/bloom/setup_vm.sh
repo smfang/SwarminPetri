@@ -7,13 +7,13 @@
 #
 # Optional env vars:
 #   REPO_URL   (default https://github.com/smfang/SwarminPetri.git)
-#   BRANCH     (default swarm-privacy-behaviors)
+#   BRANCH     (default main)
 #   WORKDIR    (default ~/SwarminPetri)
 #   BLOOM_VERSION  pin petri-bloom, e.g. 0.3.297 (default: latest)
 set -euo pipefail
 
 REPO_URL=${REPO_URL:-https://github.com/smfang/SwarminPetri.git}
-BRANCH=${BRANCH:-swarm-privacy-behaviors}
+BRANCH=${BRANCH:-main}
 WORKDIR=${WORKDIR:-$HOME/SwarminPetri}
 
 echo "==> Installing system packages"
@@ -40,7 +40,7 @@ pip install -q --upgrade pip
 if [ -n "${BLOOM_VERSION:-}" ]; then
   pip install -q "petri-bloom==$BLOOM_VERSION"
 else
-  pip install -q petri-bloom
+  pip install -q -r "$WORKDIR/requirements.txt"
 fi
 python -c "import petri_bloom, inspect_ai; print('petri-bloom ready, inspect_ai', inspect_ai.__version__)"
 
